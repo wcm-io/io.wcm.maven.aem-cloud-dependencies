@@ -62,8 +62,6 @@
                 <exec executable="../../../mvnw" failonerror="true">
                   <arg value="-U"/>
                   <arg value="-B"/>
-                  <arg value="-s"/>
-                  <arg value="../../../.maven-settings.xml"/>
                   <arg value="-f"/>
                   <arg value="${project.build.directory}/aem-mock/pom.xml"/>
                   <arg value="-Daem-cloud-dependencies.version=${aem-cloud-dependencies.version}"/>
