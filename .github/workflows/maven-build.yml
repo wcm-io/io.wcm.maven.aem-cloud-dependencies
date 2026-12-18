@@ -2,6 +2,12 @@
 
 name: Build
 
+# Cancel superseded builds of pull requests (e.g. after Renovate rebases).
+# Builds of other refs (e.g. develop) are queued instead, so every commit gets a complete build.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 on:
   push:
     branches:
@@ -13,6 +19,8 @@ jobs:
   build:
 
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
     strategy:
       matrix:
         java: [21, 25]
@@ -21,7 +29,7 @@ jobs:
 
     steps:
       - name: Maven Build
-        uses: wcm-io-devops/github-action-maven-build@v1
+        uses: wcm-io-devops/github-action-maven-build@v2
         with:
           java-version: ${{ matrix.java }}
           maven-executable: ./mvnw
